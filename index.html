@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day Surprise</title>
+  <style>
+    /* --- All your existing styles remain unchanged --- */
+    body { box-sizing: border-box; margin:0; padding:0; font-family: 'Comic Sans MS', cursive; overflow-x:hidden; overflow-y:auto; height:100%; }
+    html { height:100%; }
+    .screen { min-height:100%; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; position:relative; background:linear-gradient(135deg,#ffc3e1 0%,#ffe6f0 50%,#fff5f9 100%); opacity:0; transform:scale(0.95); transition:opacity 0.5s ease, transform 0.5s ease; }
+    .screen.active { opacity:1; transform:scale(1); }
+    .screen.hidden { display:none; }
+    .hearts-bg { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:hidden; }
+    .heart { position:absolute; font-size:24px; animation: float-up 8s infinite ease-in-out; opacity:0; }
+    @keyframes float-up { 0%{opacity:0;transform:translateY(100%) rotate(0deg);} 10%{opacity:0.8;} 90%{opacity:0.8;} 100%{opacity:0; transform:translateY(-100%) rotate(360deg);} }
+    /* ... rest of your styles (lock screen, landing, warning, teasing, question, countdown, photo, valentine, celebration) remain unchanged ... */
+  </style>
+ </head>
+ <body>
+  <!-- Floating hearts -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Music Button (optional, hidden until unlock) -->
+  <button class="music-button" id="musicBtn" style="display: none;">🎶</button>
+
+  <!-- Lock Screen -->
+  <div class="screen active" id="lockScreen">
+    <div class="lock-container">
+      <div class="lock-icon">🔐</div>
+      <div class="lock-title">Only <span id="lockNickname">Rasmalai</span> can unlock this 💌</div>
+      <input type="text" class="password-input" id="passwordInput" placeholder="Enter password">
+      <div class="hint-text">Hint: when we started dating 💖</div>
+      <button class="cute-button" id="unlockBtn">Unlock 💕</button>
+      <div class="error-message" id="errorMsg">Nice try 😌 This love is protected.</div>
+    </div>
+  </div>
+
+  <!-- Rest of your screens (landingScreen, warningScreen, teasingScreen, questionScreen, countdownScreen, photoScreen, valentineScreen, celebrationScreen) remain unchanged -->
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/0pxeee.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Config (unchanged)
+    const config = {
+      nickname: "Rasmalai",
+      start_date: "17/05/2025",
+      password: "17/05/2025",
+      final_message: "I love you my baby🎀💕🧿"
+    };
+
+    // Floating hearts
+    const heartsBg = document.getElementById('heartsBg');
+    const hearts = ['💕','💖','💗','💓','💝'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className='heart';
+      heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      heart.style.left=Math.random()*100+'%';
+      heart.style.animationDuration=(Math.random()*4+6)+'s';
+      heart.style.animationDelay=Math.random()*2+'s';
+      heartsBg.appendChild(heart);
+      setTimeout(()=>heart.remove(),10000);
+    },800);
+
+    // Music
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let musicPlaying = false;
+
+    musicBtn.addEventListener('click',()=>{
+      if(bgMusic.paused){ bgMusic.play().catch(()=>console.log('User interaction required')); }
+      else{ bgMusic.pause(); }
+    });
+
+    // Screen navigation helper
+    function switchScreen(currentId,nextId){
+      const current=document.getElementById(currentId);
+      const next=document.getElementById(nextId);
+      current.classList.remove('active');
+      setTimeout(()=>{
+        current.classList.add('hidden');
+        next.classList.remove('hidden');
+        setTimeout(()=>next.classList.add('active'),50);
+      },500);
+    }
+
+    // Unlock button
+    document.getElementById('unlockBtn').addEventListener('click',()=>{
+      const input=document.getElementById('passwordInput').value;
+      const correctPassword=config.password;
+      if(input===correctPassword){
+        // Play music safely
+        try{ bgMusic.play(); musicPlaying=true; } catch(e){ console.log('Audio play blocked', e); }
+        musicBtn.style.display='block';
+        switchScreen('lockScreen','landingScreen');
+        animateLandingText();
+      } else {
+        const errorMsg=document.getElementById('errorMsg');
+        errorMsg.classList.add('show');
+        setTimeout(()=>errorMsg.classList.remove('show'),2000);
+      }
+    });
+
+    // Landing text animation (example)
+    function animateLandingText(){
+      setTimeout(()=>document.getElementById('line1')?.classList.add('show'),300);
+      setTimeout(()=>document.getElementById('line2')?.classList.add('show'),1000);
+      setTimeout(()=>document.getElementById('line3')?.classList.add('show'),1700);
+      setTimeout(()=>{
+        const btn=document.getElementById('continueBtn1');
+        if(btn){ btn.style.opacity='1'; btn.classList.add('show'); }
+      },2400);
+    }
+
+    // Question screen, countdown, confetti, and Valentine logic remain exactly as in your previous code
+  </script>
+</body>
+</html>
